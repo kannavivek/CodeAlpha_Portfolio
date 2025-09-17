@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>portfolio</title>
+    <style>
+    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        color: #0f172a;
+        background: linear-gradient(135deg, #eef2ff 0%, #fdf2f8 100%);
+        line-height: 1.6;
+    }
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .nav {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 20px;
+    }
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    h1 {
+        margin: 0;
+        font-size: 28px;
+        letter-spacing: 1px;
+        color: #111827;
+        text-decoration: none;
+    }
+    .nav a {
+        color: #334155;
+        text-decoration: none;
+        margin-left: 16px;
+        position: relative;
+        padding: 6px 10px;
+        border-radius: 8px;
+        transition: color .2s ease, background-color .2s ease, transform .2s ease;
+    }
+    .nav a::after {
+        content: "";
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        bottom: 6px;
+        height: 2px;
+        background: linear-gradient(90deg, #6366f1, #ec4899);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .2s ease;
+        border-radius: 1px;
+    }
+    .nav a:hover { color: #0f172a; background-color: rgba(99,102,241,0.08); transform: translateY(-1px); }
+    .nav a:hover::after { transform: scaleX(1); }
+
+    main { max-width: 1000px; margin: 24px auto; padding: 0 20px 60px; }
+
+    .hero {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+        align-items: center;
+        background: white;
+        border: 1px solid rgba(15,23,42,0.08);
+        border-radius: 20px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(2,6,23,0.06);
+        animation: fadeSlideUp .7s ease both;
+    }
+    .avatar {
+        width: 100%;
+        max-width: 360px;
+        border-radius: 16px;
+        aspect-ratio: 3/4;
+        object-fit: cover;
+        border: 1px solid rgba(15,23,42,0.08);
+        box-shadow: 0 12px 24px rgba(2,6,23,0.08);
+        transition: transform .4s ease, box-shadow .4s ease, filter .4s ease;
+    }
+    .avatar:hover { transform: scale(1.03) rotate(-1deg); box-shadow: 0 18px 40px rgba(2,6,23,0.12); filter: saturate(1.05); }
+
+    section.card {
+        background: white;
+        border: 1px solid rgba(15,23,42,0.08);
+        border-radius: 16px;
+        padding: 20px 20px 10px;
+        margin-top: 24px;
+        box-shadow: 0 8px 24px rgba(2,6,23,0.05);
+        animation: fadeSlideUp .7s ease both;
+    }
+    section.card:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(2,6,23,0.08); }
+    section.card:nth-of-type(1) { animation-delay: .05s; }
+    section.card:nth-of-type(2) { animation-delay: .1s; }
+    section.card:nth-of-type(3) { animation-delay: .15s; }
+    section.card:nth-of-type(4) { animation-delay: .2s; }
+    section.card:nth-of-type(5) { animation-delay: .25s; }
+
+    h2 { margin: 0 0 10px 0; color: #111827; font-size: 22px; }
+    ul { padding-left: 18px; margin: 0 0 10px 0; }
+    li { margin: 6px 0; color: #334155; }
+    li b { color: #0f172a; }
+
+    .chip-list { display: flex; flex-wrap: wrap; gap: 10px; padding-left: 0; list-style: none; }
+    .chip {
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(99,102,241,0.35);
+        background: linear-gradient(180deg, #ffffff, #f8fafc);
+        color: #1f2937;
+        box-shadow: 0 2px 6px rgba(2,6,23,0.06);
+        transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .chip:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(2,6,23,0.1); background: #eef2ff; }
+
+    footer {
+        margin-top: 28px;
+        text-align: center;
+        color: #475569;
+    }
+    .footer-inner {
+        background: white;
+        border: 1px solid rgba(15,23,42,0.08);
+        border-radius: 16px;
+        padding: 16px 20px;
+        box-shadow: 0 8px 24px rgba(2,6,23,0.05);
+        animation: fadeSlideUp .7s ease both .3s;
+    }
+    .contact-list { list-style: none; padding: 0; margin: 8px 0 0 0; }
+    .contact-list li { margin: 6px 0; }
+    .contact a { color: #1d4ed8; text-decoration: none; }
+    .contact a:hover { text-decoration: underline; }
+
+
+    @keyframes fadeSlideUp {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    </style>
+</head>
+<body>
+    <a id="topB"></a>
+    <header>
+        <div class="nav">
+            <div class="brand">
+                <h1>KANNAVIVEK</h1>
+            </div>
+            <nav>
+                <a href="#education">Education</a>
+                <a href="#skills">Skills</a>
+                <a href="#hobbies">Hobbies</a>
+                <a href="#other-skills">Other Skills</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <div class="hero">
+            <img class="avatar" src="vick.jpg" alt="Profile photo of Kanna Vivek">
+            <div>
+                <h2 style="margin-top:0">Hi, I'm Kanna Vivek</h2>
+                <p style="margin:6px 0 0 0; color:#475569">developer with interest in web development, fullstack development</p>
+            </div>
+        </div>
+
+        <section id="education" class="card">
+            <h2>Education</h2>
+            <ul>
+                <li><b>10th</b> — Sri Chaitanya High School — <b>CGPA</b>: 9.8</li>
+                <li><b>Intermediate</b> — Marks: 740</li>
+                <li><b>EAMCET</b> Rank: 42K</li>
+                <li><b>B.Tech</b> — 80%</li>
+            </ul>
+        </section>
+
+        <section id="skills" class="card">
+            <h2>Skills</h2>
+            <ul class="chip-list">
+                <li class="chip">Mobile eSports</li>
+                <li class="chip">HTML</li>
+                <li class="chip">Python</li>
+            </ul>
+        </section>
+
+        <section id="hobbies" class="card">
+            <h2>Hobbies</h2>
+            <ul>
+                <li>Reading books, hitting the gym, listening to music, playing games, learning new things</li>
+            </ul>
+        </section>
+
+        <section id="other-skills" class="card">
+            <h2>Other Skills</h2>
+            <ul class="chip-list">
+                <li class="chip">Photo Editing</li>
+            </ul>
+        </section>
+
+        <footer id="contact">
+            <div class="footer-inner contact">
+                <h2>Contact Details</h2>
+                <ul class="contact-list">
+                    <li><b>Email</b>: <a href="mailto:kannavivek2005@gmail.com">kannavivek2005@gmail.com</a></li>
+                    <li><b>Phone</b>: <a href="tel:8639173843">8639173843</a></li>
+                </ul>
+            </div>
+        </footer>
+    </main>
+
+</body>
+</html>
